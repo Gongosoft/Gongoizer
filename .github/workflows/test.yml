@@ -1,0 +1,33 @@
+name: Run tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.2
+        with:
+          cache: true
+
+      - name: Check
+        run: vp check
+
+      - name: Build
+        run: vp pack
+
+      - name: Run tests
+        run: vp test

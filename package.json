@@ -1,0 +1,75 @@
+{
+	"name": "gongoizer",
+	"version": "1.0.0",
+	"description": "WebGL2 simulation of the internal feedback loop of a Panasonic WJ-AVE5 video mixer",
+	"keywords": [
+		"analog",
+		"background",
+		"custom-element",
+		"gongo",
+		"shader",
+		"typescript",
+		"video-feedback",
+		"webgl2"
+	],
+	"homepage": "https://gongo.tv/gongoizer",
+	"bugs": "https://github.com/Gongosoft/Gongoizer/issues",
+	"license": "ISC",
+	"author": {
+		"name": "GreatSphynx",
+		"url": "https://github.com/GreatSphynx"
+	},
+	"contributors": [
+		{
+			"name": "Bergbok",
+			"url": "https://github.com/Bergbok"
+		}
+	],
+	"repository": "github:Gongosoft/Gongoizer",
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": [
+		"./dist/element.js"
+	],
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./element": {
+			"types": "./dist/element.d.ts",
+			"default": "./dist/element.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build": "vp pack",
+		"fmt": "vp fmt",
+		"prepare": "vp config",
+		"prepublishOnly": "vp pack",
+		"test": "vp test",
+		"watch": "vp pack --watch"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@bergbok/oxfmt-config": "^1.0.0",
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"typescript": "^7.1.2",
+		"vite": "catalog:",
+		"vite-plugin-glsl": "^1.6.2",
+		"vite-plus": "catalog:"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.0.0",
+			"onFail": "download"
+		}
+	}
+}
